@@ -21,10 +21,10 @@ Iliad 2.4: ὡς αχέας should be ὡς ταχέας.
 - Make an HTML page for *Iliad* Book 1, diplomatic edition.
 - Make a series of HTML pages for each of the 24 books of the *Iliad*.
 - Make a series of HTML pages for the whole *Iliad*, with 25 lines on each page, or fewer if you are the end of a Book. Be sure each pages identifies the Book and range of lines displayed.
-- Ditto, but including both Diplomatic and Normalized exemplars.
+- Ditto, but including both Diplomatic and Normalized exemplars. Grab a URN, do `dropexemplar`; do a `filter` using `urncontains`. 
 - Ditto, but when the Diplomatic and Normalized exemplars match, just show the Diplomatic line.
 - Ditto, but when the two exemplars differ, wrap the differing substrings in a `<span>` element.
-- Format that result so it looks cool.
+- Format that result so it looks cool. The trick will be to use CSS to make the Normalized" line be completely transparent, except for the `<span>` element. And to do some fun color-thing on those `<span>` elements.
 
 ## A Function that might work!
 
