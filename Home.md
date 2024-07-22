@@ -25,3 +25,56 @@ Iliad 2.4: ὡς αχέας should be ὡς ταχέας.
 - Ditto, but when the Diplomatic and Normalized exemplars match, just show the Diplomatic line.
 - Ditto, but when the two exemplars differ, wrap the differing substrings in a `<span>` element.
 - Format that result so it looks cool.
+
+## A Function that might work!
+
+~~~Julia
+function wrap_differences_with_span(stringA::String, stringB::String)::String
+    lenA = length(stringA)
+    lenB = length(stringB)
+    max_len = max(lenA, lenB)
+    resultA = ""
+    resultB = ""
+    in_diff = false
+
+    for i in 1:max_len
+        charA = i <= lenA ? stringA[i] : ""
+        charB = i <= lenB ? stringB[i] : ""
+        
+        if charA != charB
+            if !in_diff
+                resultA *= "<span>"
+                resultB *= "<span>"
+                in_diff = true
+            end
+            resultA *= charA
+            resultB *= charB
+        else
+            if in_diff
+                resultA *= "</span>"
+                resultB *= "</span>"
+                in_diff = false
+            end
+            resultA *= charA
+            resultB *= charB
+        end
+    end
+
+    # Close any remaining open <span> tags
+    if in_diff
+        resultA *= "</span>"
+        resultB *= "</span>"
+    end
+
+    # Return the result
+    if stringA == stringB
+        return stringA
+    else
+        return resultA * "\r" * resultB
+    end
+end
+
+# Example usage
+result1 = wrap_differences_with_span("hello, hello", "hallo, hallo")
+println(result1)  # Output: "h<span>e</span>llo, h<span>e</span>llo\rh<span>a</span>llo, h<span>a</span>llo"
+~~~
