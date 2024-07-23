@@ -78,3 +78,11 @@ end
 result1 = wrap_differences_with_span("hello, hello", "hallo, hallo")
 println(result1)  # Output: "h<span>e</span>llo, h<span>e</span>llo\rh<span>a</span>llo, h<span>a</span>llo"
 ~~~
+
+## Suggested Workflow
+
+- Get Diplomatic passages.
+- Get URNs for each book of the Iliad, using URN-arithmatic
+- Map each book of the Iliad to passages for that book. You will have "citablePassage" objects, with a URN and a text.
+- Do "sliding" on those.
+- Then map each "window" to HTML.
