@@ -83,6 +83,6 @@ println(result1)  # Output: "h<span>e</span>llo, h<span>e</span>llo\rh<span>a</s
 
 - Get Diplomatic passages.
 - Get URNs for each book of the Iliad, using URN-arithmatic
-- Map each book of the Iliad to passages for that book. You will have "citablePassage" objects, with a URN and a text.
+- Map each book, using `filter` using `urncontains`. You will have "citablePassage" objects, with a URN and a text.
 - Do "sliding" on those.
 - Then map each "window" to HTML.
